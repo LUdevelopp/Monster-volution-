@@ -147,5 +147,6 @@ draw=function(){oldDraw();ult.style.display=state==='play'?'block':'none';if(sta
 const oldEnd=end;
 end=function(victory=false){if(state==='end')return;if(victory){save.victories++;if(!save.biomeWins.includes(biome))save.biomeWins.push(biome);save.shards+=50;runShards+=50}oldEnd(victory);let div=document.createElement('div');div.className='wallet';div.textContent='✦ '+runShards+' éclats gagnés · '+save.biomeWins.length+'/5 biomes conquis';panel.querySelector('#again').before(div)};
 
+const menuWith3DLink=menu;menu=function(){menuWith3DLink();const a=document.createElement('a');a.href='../v0.4/';a.textContent='✦ NOUVELLE VERSION 3D — V0.4';a.style.cssText='display:block;margin:10px 0 4px;padding:12px 8px;border:1px solid #e8c68a;border-radius:10px;background:#3a3447;color:#ffe5ac;text-decoration:none;font-weight:800;font-size:12px';panel.querySelector('#play').before(a)};
 menu();raf=requestAnimationFrame(loop);
 </script></body></html>
