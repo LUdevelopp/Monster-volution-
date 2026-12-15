@@ -241,8 +241,8 @@ engine=new B.Engine(view,false,{preserveDrawingBuffer:false,stencil:false,alpha:
 preview=new B.Scene(engine);preview.clearColor=new B.Color4(0,0,0,0);preview.ambientColor=C('#c2c0c7');pcam=new B.FreeCamera('portraitCamera',V(0,2.0,-5),preview);pcam.mode=B.Camera.ORTHOGRAPHIC_CAMERA;pcam.minZ=.1;pcam.maxZ=30;preview.activeCamera=pcam;lights(preview,true);
 tag.textContent='WEBGL · 3D';
 // Build geometry only when entering combat. Keep lightweight, cached 2D menu portraits on mobile.
-const draw2D=draw;draw=function(){if(failed||!want3D||state==='menu'||state==='book'){view.style.display='none';draw2D();return}try{view.style.display='block';syncWorld();drawEffects()}catch(e){console.error('3D rendering error',e);failed=true;engineMode='failed';view.style.display='none';tag.textContent='MODE 2D · erreur WebGL';portrait=portrait2D;draw2D()}};
-const start3=start;start=function(){clearActors();lastYaw=0;start3()};
+const draw2D=draw;draw=function(){if(failed||!want3D||state==='menu'||state==='book'){view.style.display='none';draw2D();return}try{if(view.style.display==='none'){view.style.display='block';engine.resize();worldKey=''}syncWorld();drawEffects()}catch(e){console.error('3D rendering error',e);failed=true;engineMode='failed';view.style.display='none';tag.textContent='MODE 2D · erreur WebGL';portrait=portrait2D;draw2D()}};
+const start3=start;start=function(){clearActors();lastYaw=0;start3();if(!failed&&want3D){view.style.display='block';engine.resize();worldKey=''}};
 addEventListener('resize',()=>{if(!failed){engine.resize();previewCache.clear();worldKey=''}});
 view.addEventListener('webglcontextlost',e=>{e.preventDefault();failed=true;engineMode='failed';view.style.display='none';portrait=portrait2D;tag.textContent='MODE 2D · contexte perdu'});
 return true;
